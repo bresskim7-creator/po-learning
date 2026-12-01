@@ -649,6 +649,12 @@
       font-size: 14px; width: 120px; text-align: right;
     }
     select.setting-input { width: 160px; }
+    #condition-registration-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    #condition-registration-controls[hidden] { display: none; }
+    #condition-registration-controls label { flex-basis: 100%; }
+    #condition-registration-code { flex: 1; min-width: 10ch; min-height: 44px; text-align: left; }
+    #condition-register-button { flex: none; min-height: 44px; padding: 8px 16px; }
+    #condition-registration-status { margin-top: 8px; font-size: 14px; line-height: 1.5; color: #37504B; }
 
     /* ===== 앵커 설정 ===== */
     .anchor-warning {
@@ -1027,14 +1033,19 @@
     /* 홈 상단 2버튼 그리드 (골고루 학습 · 말하기 연습) */
     .home-top-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 14px; }
     .home-top-actions > button { margin: 0 !important; width: 100%; }
-    /* [v5.92.0] 골고루 학습이 숨겨져 말하기 연습만 남을 때 한 줄 전체 사용 */
-    .home-top-actions.focus-solo { grid-template-columns: 1fr; }
-    /* [v5.92.0] 집중 모드 메뉴 너비 통일 — #page-home이 flex column + align-items:center라
-       너비를 지정하지 않은 줄은 각자 콘텐츠 너비로 줄어들어 들쭉날쭉해진다(배너 212·말하기 124·키몸무게 152).
-       남은 메뉴 줄을 앱 기존 관례(width:100%; max-width:400px)에 맞춰 400px로 맞춘다. */
-    #page-home.focus-mode .daily-banner,
-    #page-home.focus-mode .home-top-actions,
-    #page-home.focus-mode .home-bottom-icons { width: 100%; max-width: 400px; }
+    #page-home .daily-banner, #page-home .home-bottom-icons {
+      width: 100%; max-width: 400px; margin: 0; font-family: inherit;
+    }
+    .daily-banner-title, .daily-banner-sub { display: block; }
+    #page-home .condition-tile {
+      background: #E9F6F2; border-color: #69ADA0; box-shadow: 0 2px 8px rgba(19,94,82,.12);
+    }
+    .condition-tile .daily-banner-title { color: #18574C; }
+    .condition-tile .daily-banner-sub, .condition-tile .daily-banner-arrow { color: #34695E; }
+    #page-home .daily-banner:focus-visible, #page-home .tile-growth:focus-visible {
+      outline: 3px solid white; outline-offset: 3px;
+    }
+    #page-home .tile-growth .growth-sub { color: #585E69; }
     .btn-speaking-top {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 2px; padding: 16px 10px; border: none; border-radius: 14px;
@@ -1046,6 +1057,61 @@
     /* 홈 하단 보조 아이콘 행 (개념 정리 · 키·몸무게) */
     .home-bottom-icons { display: flex; gap: 10px; justify-content: center; margin: 16px 0 8px; }
     .home-bottom-icons > button { flex: 1; margin: 0 !important; }
+
+    /* 오늘의 컨디션 */
+    #page-condition { background: #F0F6F5; color: #213C38; }
+    .condition-wrap { width: 100%; max-width: 400px; margin: 0 auto; padding-bottom: 16px; }
+    .condition-head {
+      display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+      padding-bottom: 12px; border-bottom: 1px solid #CEDFDA;
+    }
+    .condition-head h2 { flex: 1; font-size: 20px; word-break: keep-all; }
+    .condition-head time { font-size: 13px; color: #48685F; }
+    .condition-back {
+      min-width: 44px; min-height: 44px; font-size: 22px; color: #1E5950; cursor: pointer;
+      border: 1px solid #BCD3CC; border-radius: 12px; background: white;
+    }
+    .condition-sheet {
+      padding: 0 14px; border: 1px solid #D4E3DE; border-radius: 16px; background: white;
+    }
+    .condition-group { border: 0; min-width: 0; padding: 0 0 14px; }
+    .condition-group legend {
+      float: left; width: 100%; padding: 14px 0 9px; font-size: 16px; font-weight: 700;
+      line-height: 1.45; word-break: keep-all;
+    }
+    .condition-group + .condition-group { border-top: 1px solid #E4ECE9; }
+    .condition-options {
+      clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    }
+    .condition-options label { position: relative; display: flex; cursor: pointer; }
+    .condition-options input {
+      position: absolute; top: 50%; left: 11px; transform: translateY(-50%);
+      width: 16px; height: 16px; accent-color: #247465;
+    }
+    .condition-options span {
+      display: flex; align-items: center; width: 100%; min-height: 44px; padding: 7px 7px 7px 34px;
+      border: 1px solid #B9CEC7; border-radius: 10px; font-size: 15px; line-height: 1.35;
+      color: #334A43; word-break: keep-all;
+    }
+    .condition-options input:checked + span {
+      background: #E3F3ED; border-color: #347E6C; color: #184F42; font-weight: 700;
+    }
+    .condition-options input:focus-visible + span, #page-condition button:focus-visible,
+    #page-condition select:focus-visible { outline: 3px solid #1D6053; outline-offset: 2px; }
+    .condition-pain { padding-top: 12px; }
+    .condition-pain label { display: block; margin-bottom: 5px; font-size: 14px; }
+    .condition-pain select {
+      width: 100%; min-height: 44px; padding: 6px 10px; background: white; color: #213C38;
+      border: 1px solid #B9CEC7; border-radius: 8px; font: inherit;
+    }
+    .condition-sync-status:not(:empty) { margin-top: 8px; color: #235E50; font-size: 14px; line-height: 1.5; }
+    .condition-message { font-size: 14px; color: #374B45; line-height: 1.5; }
+    .condition-message:not(:empty) { margin-top: 12px; }
+    .condition-save {
+      width: 100%; min-height: 48px; margin: 14px 0 0; border: 0; border-radius: 12px;
+      background: #246A5D; color: white; font-size: 17px; font-weight: 700; cursor: pointer;
+    }
+    .condition-save:disabled { background: #61716D; cursor: default; }
 
     /* ===== 오늘의 한 장 (daily-page) — PA 렌더러 이식 ===== */
     .daily-page-wrap { padding: 0 4px 24px; }
@@ -1416,7 +1482,7 @@
 <!-- ===== 홈 화면 ===== -->
 <div id="page-home" class="page active">
   <div class="header" style="position:absolute;top:16px;right:16px;">
-    <button class="btn-settings" onclick="openPinDialog()">&#9881;</button>
+    <button type="button" class="btn-settings" aria-label="설정" onclick="openPinDialog()">&#9881;</button>
   </div>
   <h1>PO 학습</h1>
   <div class="streak-home" id="streak-home"></div>
@@ -1427,15 +1493,23 @@
   </div>
   <div id="home-loading" style="text-align:center; padding:40px 0; color:#999; font-size:14px;">불러오는 중...</div>
   <!-- [v5.67.0] 오늘의 한 장 — 최상단 강조 배너 (daily 코너 진입점) -->
-  <div class="daily-banner" id="daily-banner" onclick="openDailyPage()">
-    <span class="daily-banner-icon">📰</span>
-    <div class="daily-banner-text">
-      <div class="daily-banner-title">오늘의 한 장</div>
-      <div class="daily-banner-sub">하루 한 편, 짧게 읽기</div>
-    </div>
-    <span class="daily-banner-arrow">›</span>
+  <button type="button" class="daily-banner" id="daily-banner" onclick="openDailyPage()">
+    <span class="daily-banner-icon" aria-hidden="true">📰</span>
+    <span class="daily-banner-text">
+      <span class="daily-banner-title">오늘의 한 장</span>
+      <span class="daily-banner-sub">하루 한 편, 짧게 읽기</span>
+    </span>
+    <span class="daily-banner-arrow" aria-hidden="true">›</span>
     <span class="daily-unread-badge" id="home-daily-unread-badge" style="display:none;">0</span>
-  </div>
+  </button>
+  <button type="button" class="daily-banner condition-tile" id="tile-condition">
+    <span class="daily-banner-icon" aria-hidden="true">🌿</span>
+    <span class="daily-banner-text">
+      <span class="daily-banner-title">오늘의 컨디션</span>
+      <span class="daily-banner-sub" id="tile-condition-sub" aria-live="polite" aria-atomic="true">내 몸과 마음 돌아보기</span>
+    </span>
+    <span class="daily-banner-arrow" aria-hidden="true">›</span>
+  </button>
   <!-- [v5.89.0] 문해력 진입 배너 제거 — 문해력은 오늘의 한 장 카드 끝 "이어가기" 버튼(§3)으로만 진입 -->
   <!-- [v5.67.0] 상단 주 학습 2버튼 (골고루 학습 · 말하기 연습) -->
   <div class="home-top-actions" id="home-top-actions" style="display:none;">
@@ -1463,6 +1537,73 @@
     <button class="btn-start" onclick="startSession()">시작하기</button>
   </div>
 </div>
+
+<!-- ===== 오늘의 컨디션 ===== -->
+<section id="page-condition" class="page" aria-labelledby="condition-title">
+  <div class="condition-wrap">
+    <header class="condition-head">
+      <button type="button" class="condition-back" id="condition-back" aria-label="홈으로 돌아가기">←</button>
+      <h2 id="condition-title" tabindex="-1">오늘의 컨디션</h2>
+      <time id="condition-date"></time>
+    </header>
+    <form id="condition-form">
+      <div class="condition-sheet">
+        <fieldset class="condition-group">
+          <legend>어젯밤에 어떻게 잤어?</legend>
+          <div class="condition-options">
+            <label><input type="radio" name="sleep" value="rested" required><span>푹 잤어</span></label>
+            <label><input type="radio" name="sleep" value="woke"><span>자다 깼어</span></label>
+            <label><input type="radio" name="sleep" value="short"><span>잠이 부족했어</span></label>
+            <label><input type="radio" name="sleep" value="unsure"><span>잘 모르겠어</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="condition-group">
+          <legend>지금 몸은 어때?</legend>
+          <div class="condition-options">
+            <label><input type="radio" name="body" value="light" required><span>가뿐해</span></label>
+            <label><input type="radio" name="body" value="sleepy"><span>졸려</span></label>
+            <label><input type="radio" name="body" value="tired"><span>피곤해</span></label>
+            <label><input type="radio" name="body" value="pain"><span>아픈 데가 있어</span></label>
+          </div>
+          <div class="condition-pain" id="condition-pain-wrap" hidden>
+            <label for="condition-pain">어디가 아파? (선택)</label>
+            <select id="condition-pain" name="pain" disabled>
+              <option value="">건너뛰기</option>
+              <option value="head">머리</option>
+              <option value="throat">목</option>
+              <option value="stomach">배</option>
+              <option value="back">등·허리</option>
+              <option value="arm">팔·손</option>
+              <option value="leg">다리·발</option>
+              <option value="other">다른 곳</option>
+            </select>
+          </div>
+        </fieldset>
+        <fieldset class="condition-group">
+          <legend>책을 보거나 이야기를 들을 때 집중이 됐어?</legend>
+          <div class="condition-options">
+            <label><input type="radio" name="focus" value="easy" required><span>집중이 잘됐어</span></label>
+            <label><input type="radio" name="focus" value="sometimes"><span>가끔 딴생각이 났어</span></label>
+            <label><input type="radio" name="focus" value="hard"><span>집중하기 어려웠어</span></label>
+            <label><input type="radio" name="focus" value="untried"><span>아직 안 해봤어</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="condition-group">
+          <legend>지금 기분은 어때?</legend>
+          <div class="condition-options">
+            <label><input type="radio" name="mood" value="good" required><span>좋아</span></label>
+            <label><input type="radio" name="mood" value="okay"><span>그저 그래</span></label>
+            <label><input type="radio" name="mood" value="upset"><span>속상해</span></label>
+            <label><input type="radio" name="mood" value="worried"><span>걱정돼</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <p id="condition-sync-status" class="condition-sync-status" role="status"></p>
+      <p id="condition-message" class="condition-message" role="status"></p>
+      <button type="submit" id="condition-save" class="condition-save">저장하기</button>
+    </form>
+  </div>
+</section>
 
 <!-- ===== 오늘의 한 장 (page-daily) — v5.67.0 ===== -->
 <div id="page-daily" class="page">
@@ -1675,6 +1816,16 @@
     </div>
   </div>
 
+  <section class="settings-group" aria-labelledby="condition-device-title">
+    <h3 id="condition-device-title">컨디션 기록 기기</h3>
+    <div id="condition-registration-controls">
+      <label class="setting-label" for="condition-registration-code">시트에서 받은 1회 등록 코드</label>
+      <input type="text" class="setting-input" id="condition-registration-code" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" aria-describedby="condition-registration-status">
+      <button type="button" id="condition-register-button" class="btn-anchor-save">기기 등록</button>
+    </div>
+    <p id="condition-registration-status" role="status"></p>
+  </section>
+
   <!-- [v5.71.1] 발음 들어보기 독립 진입 — 세션 완료와 무관하게 청취 (설정 PIN 게이트 뒤) -->
   <div class="settings-group">
     <h3>🔊 발음 들어보기</h3>
@@ -1854,8 +2005,8 @@ const APP = {
   },
 };
 
-var APP_VERSION = 'v5.107.1';
-var APP_SW_CACHE = 'sw51071';
+var APP_VERSION = 'v5.108.0';
+var APP_SW_CACHE = 'sw51080';
 
 function renderAppVersionFooter() {
   var el = document.getElementById('app-version-text');
@@ -1954,6 +2105,7 @@ function applySheetsUrlFromParam() {
     var s = getSettings();
     s.sheetsUrl = clean;
     localStorage.setItem('po_v4_settings', JSON.stringify(s));
+    if (typeof retryConditionSync === 'function') retryConditionSync();
     alert('연결됐어요. 이제 이 기기에서 자동으로 저장돼요.');
   } catch(_) {
     alert('저장에 실패했어요. 설정에서 직접 입력해 주세요.');
@@ -2201,6 +2353,7 @@ function showPage(pageId) {
 
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
+  if (typeof window.conditionSettingsPageChanged === 'function') window.conditionSettingsPageChanged(pageId);
 }
 
 // ===================================================================
@@ -2484,6 +2637,7 @@ function saveSettings() {
     sheetsUrl: document.getElementById('set-sheets-url').value.trim(),
   };
   localStorage.setItem('po_v4_settings', JSON.stringify(settings));
+  if (typeof retryConditionSync === 'function') retryConditionSync();
   // [v5.24] 설정 저장 후 클라우드 동기화 업로드
   uploadSettingsToCloud(settings);
   showPage('page-home');
@@ -2831,9 +2985,7 @@ function renderLegacyHome() {
   }
 }
 
-// [v5.92.0] 홈 집중 모드 — 아이 화면을 언어·읽기(오늘의 한 장·말하기 연습·키·몸무게)로 한정.
-// 영어·독해·사회·과학 그리드, 골고루 학습, 개념 정리를 숨긴다. 카드·콘텐츠·파이프라인은 그대로 보존.
-// 되돌리기: 이 값을 false로. tileOrder·config.json은 건드리지 않았으므로 원래 4타일이 그대로 복구된다.
+// 집중 모드의 아이 홈에는 오늘의 한 장, 컨디션, 키·몸무게 기록을 표시한다.
 var PO_HOME_FOCUS_MODE = true;
 
 function renderSubjectTileHome() {
@@ -2846,22 +2998,12 @@ function renderSubjectTileHome() {
   var dbEl = document.getElementById('daily-banner');
   if (dbEl) dbEl.style.display = '';
   var htaEl = document.getElementById('home-top-actions');
-  if (htaEl) htaEl.style.display = '';
+  if (htaEl) htaEl.style.display = PO_HOME_FOCUS_MODE ? 'none' : '';
   var hbiEl = document.getElementById('home-bottom-icons');
   if (hbiEl) hbiEl.style.display = '';
-  // [v5.92.0] 집중 모드: 남은 메뉴 줄 너비를 400px로 통일 (CSS #page-home.focus-mode)
-  var homeEl = document.getElementById('page-home');
-  if (homeEl) {
-    if (PO_HOME_FOCUS_MODE) homeEl.classList.add('focus-mode');
-    else homeEl.classList.remove('focus-mode');
-  }
-  // [v5.92.0] 집중 모드: 골고루 학습 숨김 → 말하기 연습이 상단 행 전체를 사용
+  document.getElementById('page-home').classList.toggle('focus-mode', PO_HOME_FOCUS_MODE);
   var mixedBtn = document.getElementById('btn-mixed-session');
   if (mixedBtn) mixedBtn.style.display = PO_HOME_FOCUS_MODE ? 'none' : '';
-  if (htaEl) {
-    if (PO_HOME_FOCUS_MODE) htaEl.classList.add('focus-solo');
-    else htaEl.classList.remove('focus-solo');
-  }
   // [v5.67.0] 오늘의 한 장 — 인덱스 로드 후 미열람 배지 갱신
   if (typeof loadDailyIndexJsonp === 'function') {
     loadDailyIndexJsonp().then(function() { updateDailyUnreadBadges(); syncDailyReadFromCloud(); });  // [v5.74.0] 배지 로컬 즉시 → 백그라운드 동기화 보정
@@ -4398,6 +4540,8 @@ function getRecommendedSubjects(stats) {
 
 function renderResumeBanner() {
   var banner = document.getElementById('resume-banner');
+  // 집중 모드에서 숨긴 과목의 대기 세션은 그대로 보관한다.
+  if (PO_HOME_FOCUS_MODE) { banner.style.display = 'none'; return; }
   try {
     var pending = JSON.parse(localStorage.getItem('po_v5_pending_session'));
     if (!pending) { banner.style.display = 'none'; return; }
@@ -4406,10 +4550,6 @@ function renderResumeBanner() {
       banner.style.display = 'none';
       return;
     }
-    // [v5.92.0] 집중 모드: 숨긴 과목(영어·독해·사회·과학·골고루)의 이어하기 배너를 차단.
-    // 말하기 연습은 홈에 남아 있으므로 계속 이어할 수 있다.
-    // localStorage는 지우지 않는다 — 플래그를 끄면 진행 중이던 세션이 그대로 되살아난다.
-    if (PO_HOME_FOCUS_MODE && pending.subject !== 'speaking_practice') { banner.style.display = 'none'; return; }
     var subjectNames = { english:'영어', comprehension:'독해', social_studies:'사회', science:'과학', speaking_practice:'말하기 연습', speech_therapy_quiz:'말하기', listen_repeat:'듣고말하기', read_aloud:'따라읽기', mixed:'골고루 학습' };
     var name = subjectNames[pending.subject] || '학습';
     document.getElementById('resume-banner-text').textContent = name + ' ' + pending.currentIndex + '/' + pending.cards.length + '장 진행 중';
@@ -14497,7 +14637,7 @@ function poWordUpdateTile() {
   var el = document.getElementById('tile-word');
   var sub = document.getElementById('tile-word-sub');
   if (!el) return;
-  if (!WORD_DATA_READY) { el.style.display = 'none'; return; }   // 데이터 부재 → 타일 숨김 폴백
+  if (PO_HOME_FOCUS_MODE || !WORD_DATA_READY) { el.style.display = 'none'; return; }
   var info = poWordTileInfo();
   if (info.count >= 1) {
     el.style.display = '';
@@ -14921,11 +15061,13 @@ if ('serviceWorker' in navigator) {
     var munhaerak = document.getElementById('page-munhaerak');   // [v5.90] 문해력 풀이 중 선택상태 보존
     var word = document.getElementById('page-word');             // [word §3-7] 단어 풀이 중 즉시 리로드 억제 → 배너
     var daily = document.getElementById('page-daily');           // [v5.106] 오늘의 한 장 문제 풀이 상태 보존
+    var condition = document.getElementById('page-condition');
     return !!((card && card.classList.contains('active')) ||
               (conceptCard && conceptCard.classList.contains('active')) ||
               (munhaerak && munhaerak.classList.contains('active')) ||
               (word && word.classList.contains('active')) ||
-              (daily && daily.classList.contains('active')));
+              (daily && daily.classList.contains('active')) ||
+              (condition && condition.classList.contains('active')));
   }
 
   function poReloadedVersion() {
@@ -15009,6 +15151,7 @@ if ('serviceWorker' in navigator) {
   }).catch(function(e) { console.log('SW 등록 실패:', e); });
 }
 </script>
+<script src="condition.js"></script>
 </body>
 </html>
 
