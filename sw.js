@@ -1,3 +1,4 @@
+// v5.109.0 (2026-12-04): 배치8 — '오늘의 한 장' 12/5~12/18 14장(숏츠 14). 신규 월파일 daily_2026-12.js + PRECACHE 1줄. daily_index.js(122→136, version_key 20261204-085624)·daily_one_page(rotation·calendar 대설) 갱신. 렌더러·문해력·풀이 기록 변경 없음.
 // v5.108.0 (2026-12-01): 아이 홈과 날짜별 컨디션 기록.
 // v5.107.1 (2026-10-12): 그림 3장 정정·10/13 alt·daily index 요청 공유/재시도.
 // v5.107.0 (2026-10-10): 미읽음 19 + 배치7 14 이미지, contain·alt·AI 출처. 기존 읽음 데이터 보존.
@@ -59,7 +60,7 @@
 // 이전 v5.64.1 (2026-05-17): index.html 중복 tail 정정
 // 이전 v5.64 (2026-05-17): 개념 정리 v1 (과학 U1 5장) 추가
 // 이전 v5.63 (2026-05-15): 성장 기록 Google Sheets 내려받기 반영
-const CACHE_NAME = 'po-learning-v51080';
+const CACHE_NAME = 'po-learning-v51090';
 const PRECACHE = [
   './daily-images/2026-09-29-rainforest-v1.webp',
   './daily-images/2026-09-30-dormancy-v1.webp',
@@ -106,6 +107,7 @@ const PRECACHE = [
   './daily_2026-08.js',
   './daily_2026-09.js',
   './daily_2026-10.js',
+  './daily_2026-12.js',
   './munhaerak_index.js',
   './munhaerak_2026-07.js',
   './munhaerak_2026-08.js',
