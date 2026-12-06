@@ -1,3 +1,4 @@
+// v5.111.0 (2026-12-06): 오늘의 한 장 12월 카드 그림 12장.
 // v5.110.0 (2026-12-04): 오늘의 한 장 선다형 풀이 기록(기기 보관·시트 전송).
 // v5.109.0 (2026-12-04): 배치8 — '오늘의 한 장' 12/5~12/18 14장(숏츠 14). 신규 월파일 daily_2026-12.js + PRECACHE 1줄. daily_index.js(122→136, version_key 20261204-085624)·daily_one_page(rotation·calendar 대설) 갱신. 렌더러·문해력·풀이 기록 변경 없음.
 // v5.108.0 (2026-12-01): 아이 홈과 날짜별 컨디션 기록.
@@ -61,7 +62,7 @@
 // 이전 v5.64.1 (2026-05-17): index.html 중복 tail 정정
 // 이전 v5.64 (2026-05-17): 개념 정리 v1 (과학 U1 5장) 추가
 // 이전 v5.63 (2026-05-15): 성장 기록 Google Sheets 내려받기 반영
-const CACHE_NAME = 'po-learning-v51100';
+const CACHE_NAME = 'po-learning-v51110';
 const PRECACHE = [
   './daily-images/2026-09-29-rainforest-v1.webp',
   './daily-images/2026-09-30-dormancy-v1.webp',
@@ -96,6 +97,18 @@ const PRECACHE = [
   './daily-images/2026-10-29-pyramid-stone-v1.webp',
   './daily-images/2026-10-30-next-day-v1.webp',
   './daily-images/2026-10-31-mosquito-rain-v2.webp',
+  './daily-images/2026-12-07-snow-and-eye-v1.webp',
+  './daily-images/2026-12-08-museum-register-v1.webp',
+  './daily-images/2026-12-09-two-crescents-v1.webp',
+  './daily-images/2026-12-10-answer-and-compare-v1.webp',
+  './daily-images/2026-12-11-hibernating-bats-v1.webp',
+  './daily-images/2026-12-12-cloudy-ice-v1.webp',
+  './daily-images/2026-12-13-slipping-on-ice-v1.webp',
+  './daily-images/2026-12-14-mugunghwa-v1.webp',
+  './daily-images/2026-12-15-eraser-and-book-v1.webp',
+  './daily-images/2026-12-16-four-gentlemen-v1.webp',
+  './daily-images/2026-12-17-photosynthesis-water-v1.webp',
+  './daily-images/2026-12-18-offering-a-seat-v1.webp',
 
   './',
   './index.html',

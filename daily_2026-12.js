@@ -296,8 +296,12 @@ window.__loadDailyMonth("2026-12", {
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-07-snow-and-eye-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_season",
       "id": "2026-12-07",
       "date": "2026-12-07",
@@ -435,15 +439,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "눈송이가 내리는 날, 아이가 장갑 낀 손을 들고 눈을 크게 떠 하늘을 바라본다.",
+      "image_display": "contain"
     },
     "2026-12-08": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-08-museum-register-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_life",
       "id": "2026-12-08",
       "date": "2026-12-08",
@@ -582,15 +592,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "박물관 직원이 도자기 그림이 있는 목록 카드를 서랍에 한 장씩 정리한다.",
+      "image_display": "contain"
     },
     "2026-12-09": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-09-two-crescents-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_season",
       "id": "2026-12-09",
       "date": "2026-12-09",
@@ -729,15 +745,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "노을 진 하늘에는 오른쪽이 밝은 초승달, 푸른 새벽 하늘에는 왼쪽이 밝은 그믐달이 떠 있다.",
+      "image_display": "contain"
     },
     "2026-12-10": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-10-answer-and-compare-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_life",
       "id": "2026-12-10",
       "date": "2026-12-10",
@@ -870,15 +892,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "아이가 토끼 실루엣을 보고 토끼를 가리키고, 옆 장면의 두 아이는 도형 답안 카드를 나란히 살펴본다.",
+      "image_display": "contain"
     },
     "2026-12-11": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-11-hibernating-bats-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_season",
       "id": "2026-12-11",
       "date": "2026-12-11",
@@ -1009,15 +1037,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "갈색 박쥐 두 마리가 동굴 천장에 거꾸로 매달려 날개를 몸에 감싼 채 쉬고 있다.",
+      "image_display": "contain"
     },
     "2026-12-12": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-12-cloudy-ice-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_life",
       "id": "2026-12-12",
       "date": "2026-12-12",
@@ -1150,15 +1184,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "네모난 얼음의 가장자리는 맑고, 안쪽에는 작은 둥근 기포가 하얗게 모여 있다.",
+      "image_display": "contain"
     },
     "2026-12-13": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-13-slipping-on-ice-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_life",
       "id": "2026-12-13",
       "date": "2026-12-13",
@@ -1296,15 +1336,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "겨울 빙판에서 미끄러진 아이가 한쪽 어깨로 나무 기둥에 닿는다.",
+      "image_display": "contain"
     },
     "2026-12-14": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-14-mugunghwa-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_life",
       "id": "2026-12-14",
       "date": "2026-12-14",
@@ -1441,15 +1487,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "한 무궁화 가지에 붉은 꽃심의 분홍 꽃 한 송이와 아직 닫힌 여러 봉오리가 함께 달려 있다.",
+      "image_display": "contain"
     },
     "2026-12-15": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-15-eraser-and-book-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_life",
       "id": "2026-12-15",
       "date": "2026-12-15",
@@ -1586,15 +1638,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "햇살이 드는 책상 위에 흰색과 분홍색 지우개, 파란 표지의 책이 나란히 놓여 있다.",
+      "image_display": "contain"
     },
     "2026-12-16": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-16-four-gentlemen-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_life",
       "id": "2026-12-16",
       "date": "2026-12-16",
@@ -1731,15 +1789,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "왼쪽부터 분홍 매화, 가느다란 잎의 난초, 노란 국화, 마디가 있는 대나무가 나란히 그려져 있다.",
+      "image_display": "contain"
     },
     "2026-12-17": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-17-photosynthesis-water-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_life",
       "id": "2026-12-17",
       "date": "2026-12-17",
@@ -1872,15 +1936,21 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "흙 속 물방울에서 뿌리와 잎으로 파란 화살표가 이어지고, 햇볕을 받는 잎에서 빨간 구 두 개로 표시한 산소가 나온다.",
+      "image_display": "contain"
     },
     "2026-12-18": {
       "schema_version": 1.2,
       "sensitivity": "normal",
       "review_status": "auto",
       "render_min_version": 1.2,
-      "image_url": null,
-      "image_credit": null,
+      "image_url": "./daily-images/2026-12-18-offering-a-seat-v1.webp",
+      "image_credit": {
+        "source": "AI 학습용 삽화",
+        "url": null,
+        "license": "AI-generated"
+      },
       "image_fallback": "category_svg_life",
       "id": "2026-12-18",
       "date": "2026-12-18",
@@ -2010,7 +2080,9 @@ window.__loadDailyMonth("2026-12", {
       "model_meta": {
         "model": "claude-opus-5-5 (Cowork)",
         "web_search_used": true
-      }
+      },
+      "image_alt": "앞치마를 두른 직원이 빈 의자 쪽으로 손바닥을 펴서 겨울 외투를 입은 손님에게 자리를 권한다.",
+      "image_display": "contain"
     }
   }
 });

@@ -818,5 +818,5 @@ window.__loadDailyIndex([
 ], {
   "schema_version": 1,
   "updated_at": "2026-12-04T08:56:24+09:00",
-  "version_key": "20261204-085624"
+  "version_key": "20261206-174903"
 });
