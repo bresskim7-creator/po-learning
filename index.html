@@ -1824,6 +1824,7 @@
       <button type="button" id="condition-register-button" class="btn-anchor-save">기기 등록</button>
     </div>
     <p id="condition-registration-status" role="status"></p>
+    <p id="daily-quiz-log-status" role="status" style="white-space:pre-line"></p>
   </section>
 
   <!-- [v5.71.1] 발음 들어보기 독립 진입 — 세션 완료와 무관하게 청취 (설정 PIN 게이트 뒤) -->
@@ -2005,8 +2006,8 @@ const APP = {
   },
 };
 
-var APP_VERSION = 'v5.109.0';
-var APP_SW_CACHE = 'sw51090';
+var APP_VERSION = 'v5.110.0';
+var APP_SW_CACHE = 'sw51100';
 
 function renderAppVersionFooter() {
   var el = document.getElementById('app-version-text');
@@ -2342,6 +2343,7 @@ function applyTTSPolicy(card) {
 // ===================================================================
 
 function showPage(pageId) {
+  var quizSettingsTransition = pageId === 'page-settings' || document.getElementById('page-settings').classList.contains('active');
   // [v5.94.0 P1-2] 화면 전환 = 부모 패널 이탈. 참고 표본 녹음 중이면 마이크를 끄고 부분 녹음은 폐기한다.
   //   P1-1로 녹음 가능 위치가 설정 화면까지 넓어졌는데, 설정의 뒤로가기·저장은 poParentBackToChild를
   //   거치지 않고 showPage로만 빠져나간다. 녹음 중이 아니면 no-op이라 기존 흐름에 영향이 없다.
@@ -2354,6 +2356,9 @@ function showPage(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
   if (typeof window.conditionSettingsPageChanged === 'function') window.conditionSettingsPageChanged(pageId);
+  if (quizSettingsTransition && window.PODailyQuizLog) {
+    try { window.PODailyQuizLog.refresh(); } catch (_) {}
+  }
 }
 
 // ===================================================================
@@ -3285,6 +3290,7 @@ function loadDailyIndexJsonp() {
       DAILY_INDEX_DATA = list || [];
       DAILY_INDEX_META = meta || null;
       DAILY_INDEX_LOADED = true;
+      try { window.PODailyQuizLog?.refresh(); } catch (_) {}
     }
     // A failed request is not cached as a successfully loaded empty index.
     DAILY_INDEX_PROMISE = null;
@@ -3549,7 +3555,7 @@ function renderDailyToday(d, ctx) {
     + '</button></div>';
   }
   view.innerHTML = html;
-  if (hasQuiz) bindDailyQuiz(view.querySelector('.daily-quiz-box'), d, quizItems);   // [v5.106.0] 문제 상자에 클릭 위임 하나
+  if (hasQuiz) bindDailyQuiz(view.querySelector('.daily-quiz-box'), d, quizItems, ctx);   // [v5.106.0] 문제 상자에 클릭 위임 하나
   if (d.schema_version && d.schema_version > 1.2) {
     console.warn('[daily] schema_version', d.schema_version, '> renderer 1.2. 일부 필드가 표시되지 않을 수 있음.');
   }
@@ -3625,7 +3631,7 @@ function renderDailyQuizHtml(d, items) {
   }
   return html + '</div>';
 }
-function bindDailyQuiz(box, d, items) {
+function bindDailyQuiz(box, d, items, ctx) {
   // box에 클릭 위임 하나. 이벤트 대상에서 closest('.dq-item')로 자기 문항 노드를 찾고, 그 노드의 data-qi(k)로
   // items[k].q(= 원래 d.quiz[i])만 읽는다. d.quiz[k]·document.querySelector*·전역 변수로 문항을 찾지 않는다.
   if (!box || !items || !items.length) return;
@@ -3633,7 +3639,7 @@ function bindDailyQuiz(box, d, items) {
   var nodes = box.querySelectorAll('.dq-item');
   for (var n = 0; n < nodes.length; n++) {
     var k = +nodes[n].getAttribute('data-qi');
-    if (items[k] && !ctl[k]) ctl[k] = makeItem(nodes[n], items[k].q);
+    if (items[k] && !ctl[k]) ctl[k] = makeItem(nodes[n], items[k].q, items[k].i, k + 1);
   }
   box.addEventListener('click', function(ev) {
     var t = ev.target;
@@ -3648,7 +3654,8 @@ function bindDailyQuiz(box, d, items) {
     if (t.closest('.dq-reveal')) { c.reveal(); return; }
   });
 
-  function makeItem(node, q) {
+  function makeItem(node, q, qIndex, qNo) {
+    var quizLog = null;
     // 이 문항만의 상태 — S0 선택 전 · S1 선택됨 · S2 첫 오답 · S3 두 번째 오답 · S4 잠김(정답·풀이). 시도는 최대 2번.
     var st = { state: 'S0', selected: null, tries: 0, locked: false, wrongSet: {} };
     var opts = node.querySelectorAll('.dq-opt');
@@ -3737,6 +3744,10 @@ function bindDailyQuiz(box, d, items) {
         }
         st.tries++;
         var oi = st.selected;
+        try {
+          if (!quizLog) quizLog = window.PODailyQuizLog?.createItem(d, ctx, q, qIndex, qNo);
+          quizLog?.submit(oi);
+        } catch (_) {}
         if (oi === q.answer) { lock('correct'); return; }
         st.wrongSet[oi] = true;
         st.selected = null;
@@ -3752,7 +3763,10 @@ function bindDailyQuiz(box, d, items) {
         }
       },
       reveal: function() {
-        if (st.state === 'S3') lock('reveal');
+        if (st.state === 'S3') {
+          lock('reveal');
+          try { quizLog?.reveal(); } catch (_) {}
+        }
       }
     };
   }
@@ -15152,6 +15166,7 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script src="condition.js"></script>
+<script src="daily-quiz-log.js"></script>
 </body>
 </html>
 

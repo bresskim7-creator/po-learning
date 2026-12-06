@@ -58,6 +58,11 @@
     return device && device.state === 'active' ? device : null;
   }
 
+  window.poConditionActiveToken = function (endpoint) {
+    const device = activeDevice(endpoint);
+    return device ? device.token : null;
+  };
+
   function recordStatus(record) {
     if (record.sync === 'pending' && !activeDevice(sheetEndpoint())) {
       return '기기에 저장했어 · 보호자의 기기 등록 대기 중';
