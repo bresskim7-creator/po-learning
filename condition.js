@@ -494,6 +494,12 @@
     }
   });
   window.retryConditionSync = retryConditionSync;
+  // [v5.112.0] 오늘의 한 장 끝 버튼용. 오늘 저장한 기록이 없을 때만 true(읽기 오류면 false — 버튼을 숨긴다).
+  //   여는 화면은 홈 컨디션 타일과 같다(openCondition).
+  window.poConditionNeedsToday = function () {
+    try { return !readDay(getTodayDateStr()); } catch (error) { return false; }
+  };
+  window.poOpenCondition = openCondition;
   window.addEventListener('online', retryConditionSync);
   window.addEventListener('pageshow', event => { if (event.persisted) retryConditionSync(); });
   refreshTile();

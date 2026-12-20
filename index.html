@@ -1341,6 +1341,16 @@
     }
     .daily-munhaerak-cta:active { transform: scale(0.99); }
     .daily-munhaerak-cta-arrow { font-size: 18px; }
+    /* [v5.112.0] 오늘의 한 장 끝 → 오늘의 컨디션 (홈 컨디션 타일과 같은 색) */
+    .daily-condition-cta-wrap { padding: 2px 16px 20px; }
+    .daily-condition-cta {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: #E9F6F2; color: #18574C; border: 1.5px solid #69ADA0;
+      border-radius: 14px; padding: 14px 16px; font-size: 16px; font-weight: 800;
+      cursor: pointer; font-family: inherit;
+    }
+    .daily-condition-cta:active { transform: scale(0.99); }
+    .daily-condition-cta-arrow { font-size: 18px; }
     /* 3단계 카드 (샘플 렌더러 이식) */
     .mh-card {
       background: #fff; border-radius: 18px; padding: 20px 18px;
@@ -2006,8 +2016,8 @@ const APP = {
   },
 };
 
-var APP_VERSION = 'v5.111.0';
-var APP_SW_CACHE = 'sw51110';
+var APP_VERSION = 'v5.112.0';
+var APP_SW_CACHE = 'sw51120';
 
 function renderAppVersionFooter() {
   var el = document.getElementById('app-version-text');
@@ -3554,6 +3564,13 @@ function renderDailyToday(d, ctx) {
     + '🧠 오늘의 문해력 한 장 <span class="daily-munhaerak-cta-arrow">→</span>'
     + '</button></div>';
   }
+  // [v5.112.0] 오늘 차례 글(큐) 끝에 오늘의 컨디션 버튼 — 오늘 컨디션을 아직 저장하지 않았을 때만. 지난 글에는 없음. 홈 타일은 그대로.
+  if (ctx.fromQueue && typeof window.poConditionNeedsToday === 'function' && window.poConditionNeedsToday()) {
+    html += '<div class="daily-condition-cta-wrap">'
+      + '<button type="button" class="daily-condition-cta" onclick="goDailyToCondition(\'' + dailyEscapeHtml(ctx.date || '') + '\')">'
+      + '🌿 오늘의 컨디션 기록하기 <span class="daily-condition-cta-arrow" aria-hidden="true">→</span>'
+      + '</button></div>';
+  }
   view.innerHTML = html;
   if (hasQuiz) bindDailyQuiz(view.querySelector('.daily-quiz-box'), d, quizItems, ctx);   // [v5.106.0] 문제 상자에 클릭 위임 하나
   if (d.schema_version && d.schema_version > 1.2) {
@@ -3837,6 +3854,11 @@ function openDailyPage() {
 function goDailyToMunhaerak(dateStr) {
   if (dateStr) markDailyAsRead(dateStr); // 오늘 큐면 읽음 확정(멱등). 아카이브는 이미 읽음 → no-op.
   openMunhaerakPage();
+}
+// [v5.112.0] 오늘의 한 장 → 오늘의 컨디션 이어가기. 홈 컨디션 타일과 같은 화면을 연다(저장하면 홈으로).
+function goDailyToCondition(dateStr) {
+  if (dateStr) markDailyAsRead(dateStr); // 오늘 큐면 읽음 확정(멱등)
+  if (typeof window.poOpenCondition === 'function') window.poOpenCondition();
 }
 
 // ===================================================================
