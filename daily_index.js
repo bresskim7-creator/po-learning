@@ -1,5 +1,29 @@
 window.__loadDailyIndex([
   {
+    "date": "2026-12-29",
+    "month": "2026-12",
+    "category": "국어",
+    "title": "[오늘의 말 시세] ‘굉장히’가 싸졌다"
+  },
+  {
+    "date": "2026-12-28",
+    "month": "2026-12",
+    "category": "과학",
+    "title": "오늘도 배가 내 등을 타고 지나갔다"
+  },
+  {
+    "date": "2026-12-27",
+    "month": "2026-12",
+    "category": "수학",
+    "title": "첫 숫자 내기, 어디에 걸래?"
+  },
+  {
+    "date": "2026-12-26",
+    "month": "2026-12",
+    "category": "세계문화",
+    "title": "도쿄의 추운 저녁, 그 방만 봄이었다"
+  },
+  {
     "date": "2026-12-25",
     "month": "2026-12",
     "category": "국어",
@@ -860,5 +884,5 @@ window.__loadDailyIndex([
 ], {
   "schema_version": 1,
   "updated_at": "2026-12-04T08:56:24+09:00",
-  "version_key": "20261223-1700"
+  "version_key": "20261224-2230"
 });
